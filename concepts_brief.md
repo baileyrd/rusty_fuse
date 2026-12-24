@@ -92,11 +92,16 @@ remind-me's wiki is already a folder of plain `.md` files, by default `~/.remind
 * No page mentions `rusty_fuse` or virtualized markdown, and one mentions `rusty_mill`.
 * Two pages give 15 remind-me tools; the connection used for this check lists 33.
 
-This shows the wiki is behind. It does not show why: no compile was run or inspected, so it says nothing about whether a timer would fix it.
+**Cause.** The compile never caught up with its backlog.
+
+* A compile brief requested on 2026-12-24 shows the compile position at sources created 2026-02-27. Compiling runs oldest first, so newer work is reached last.
+* Runs are manual by the author's choice (2026-11-06: manual runs from the dashboard, not background ones). The backlog was then about 22,200 sources, about a week of local-model time at roughly 30 s each.
+* The newest page file is dated 2026-11-09. I found no record of a run after that.
+* Not checked: whether the current server still has the compile model configured, how large the backlog is now, or whether any run failed.
 
 **Reading the result** (proposed, not yet agreed):
 
-* **A or D:** a mount with rendered pages may help. First check whether compiling or exporting on a timer fixes A.
+* **A or D:** a mount with rendered pages may help. First clear the compile backlog, or A measures the backlog and not the folder. Timed compiles would reverse the 2026-11-06 choice of manual runs.
 * **B or C:** history is the gap. Compare keeping the folder in git with the document store plus a mount.
 * **E:** a mount does not fix this by itself. It is a sharing problem.
 * **None:** stop the wiki-on-mount work, and judge `rusty_fuse` features on the union mount and other uses.
