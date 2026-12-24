@@ -86,6 +86,14 @@ remind-me's wiki is already a folder of plain `.md` files, by default `~/.remind
 | D | You needed content that only exists if rendered at the moment of reading |
 | E | A machine or agent that needed the folder could not reach it |
 
+**Snapshot check, 2026-12-24** (row A only; not the one-week test). Read through the remind-me connection:
+
+* 29 pages. Their files were last modified between 2026-11-05 and 2026-11-09. All were re-indexed on 2026-12-13.
+* No page mentions `rusty_fuse` or virtualized markdown, and one mentions `rusty_mill`.
+* Two pages give 15 remind-me tools; the connection used for this check lists 33.
+
+This shows the wiki is behind. It does not show why: no compile was run or inspected, so it says nothing about whether a timer would fix it.
+
 **Reading the result** (proposed, not yet agreed):
 
 * **A or D:** a mount with rendered pages may help. First check whether compiling or exporting on a timer fixes A.
