@@ -59,14 +59,39 @@ None of these duplicates cards #1938–#1946, though F9 extends #1939 from the u
 | F9 | Draft journal | 2 |
 | F10 | `inbox/`: a file saved there is submitted to remind-me | New write path; last |
 
-### Suggested order
+### Order of work
 
-1. Compare against an export folder for one week (objection 1). This costs little and can stop the rest.
-2. F1 on Linux, read-only, with logging.
+The author chose to test a plain folder against a mount first (2026-12-24).
+
+1. The one-week folder test below.
+2. Only if the test shows a need: F1 on Linux, read-only, with logging.
 3. Record what your editors and agents do when saving; then writable, with F2 and F3.
 4. F4.
 5. F6 and F7, with F5 as measurements require.
 6. Windows packaging, once Q1036 is answered.
+
+### The folder test
+
+remind-me's wiki is already a folder of plain `.md` files, by default `~/.remind-me/wiki` (or `REMIND_ME_WIKI_DIR`) on the machine running remind-me. The files are the source of truth; the database index is rebuilt from them. It also has `[[links]]` and full-text search, so there is nothing to build for this test. (Read from `Rusty-Mill/rusty-remind-me` `5d396d3`, `wiki_fs.rs` and `README.md`; not run.)
+
+**Setup.** Point your editor and agents at that folder, over whatever file share or sync you already use. Compile as you normally do. For decisions or ADRs as files, add `rusty-remind-me export --template ... --out`.
+
+**For one week, note each time that:**
+
+| Code | What happened |
+|---|---|
+| A | A page was out of date when you or an agent read it |
+| B | An edit was lost, overwritten, or changed by a compile |
+| C | You needed an older version of a page |
+| D | You needed content that only exists if rendered at the moment of reading |
+| E | A machine or agent that needed the folder could not reach it |
+
+**Reading the result** (proposed, not yet agreed):
+
+* **A or D:** a mount with rendered pages may help. First check whether compiling or exporting on a timer fixes A.
+* **B or C:** history is the gap. Compare keeping the folder in git with the document store plus a mount.
+* **E:** a mount does not fix this by itself. It is a sharing problem.
+* **None:** stop the wiki-on-mount work, and judge `rusty_fuse` features on the union mount and other uses.
 
 ## Goals vs. Non-Goals
 
@@ -79,7 +104,7 @@ The author has not rejected any option yet.
 
 | Option | Position | Reason |
 |---|---|---|
-| Timed export to a folder | Open; test first | Covers read-mostly use with no driver |
+| Plain folder (remind-me's wiki directory, or a timed export) | Under test | Covers read-mostly use with no driver |
 | Agents read through MCP only | Open | No mount needed, but editors and `grep` lose direct access |
 | A FUSE-compatible API for Windows | Recommended against | WinFsp already provides one |
 | A graphical file manager | Recommended against | Explorer, shells and editors already manage files |
@@ -91,7 +116,7 @@ Stated by the author: FUSE-style mounting on Linux and Windows, and a virtualize
 
 Still open:
 
-1. Does the wiki need a mount, or is a fresh export enough?
+1. Does the wiki need a mount, or is a plain folder enough? (Under test.)
 2. Can WinFsp be installed where Windows use matters?
 3. Which comes first: this wiki, or the High-priority union mount (card #1886)? The wiki does not need the union.
 4. Which editors and agents must work, and how many pages?
