@@ -69,6 +69,9 @@ Recent lane starts at the date; a mark in one lane never moves the other; a rece
 
 ## Open
 
-1. **Fix first?** Compiling selects every live, unsuperseded memory. I found no filter for sensitive or quarantined ones, which search hides by default, so their content can end up in plain-text pages.
-2. **Skip raw dialogs?** Compiling includes `dialog` transcripts. Leaving them out would cut the volume, but anything with no summary or extracted fact would be missed. Neither share is measured.
-3. **Approval:** this adds a CLI flag, an MCP argument and a stored value.
+1. **Skip all raw dialogs?** Compiling still includes `dialog` transcripts, except untrusted ones and those of a flagged capture. Leaving the rest out would cut the volume, but anything with no summary or extracted fact would be missed. Neither share is measured.
+2. **Approval:** this adds a CLI flag, an MCP argument and a stored value.
+
+## Settled since this was written
+
+Compiling at `5d396d3` also took sensitive and quarantined memories. This was confirmed by test and fixed on `main` by `rusty-remind-me` [#570](https://github.com/Rusty-Mill/rusty-remind-me/pull/570), [#571](https://github.com/Rusty-Mill/rusty-remind-me/pull/571) and [#573](https://github.com/Rusty-Mill/rusty-remind-me/pull/573). Any build of this proposal starts from a version that includes all three, and both lanes use the same source filter.
