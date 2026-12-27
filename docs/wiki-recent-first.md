@@ -1,6 +1,6 @@
 # remind-me wiki: compile recent work first
 
-Status: proposal, 2026-12-24. Nothing is built. Target repo: `Rusty-Mill/rusty-remind-me` (read at `5d396d3`; not run).
+Status: approved 2026-12-27 (D1289). Part 1 (the recent lane) is built in `Rusty-Mill/rusty-remind-me`, branch `claude/stoic-ramanujan-p2oww4` (`3c25754`), not merged or deployed. Part 2 (backlog behind the lane, then merge) is not built.
 
 ## Problem
 
