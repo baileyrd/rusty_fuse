@@ -9,6 +9,8 @@ nothing to install.
 
 ## Proposal
 
+Build order: Windows first, then Linux.
+
 One small app crate under `crates/apps/`, composing code that already exists.
 No new filesystem code and no new third-party dependency.
 
@@ -43,9 +45,11 @@ Argument parsing; import and export (moved with their code); a store that is mis
 or not a store is refused and untouched. A real mount needs a machine with FUSE or
 WinFsp and is checked by hand.
 
+## Decided
+
+* 2026-12-30, author: Windows first.
+
 ## Open
 
-1. Which system first: Windows or Linux? Recommended: Windows (D1, and where the
-   author works). Not checked: whether Windows programs can see a FUSE mount made
-   inside WSL2.
-2. The app's name.
+1. The app's name.
+2. Go-ahead to build, in `Rusty-Mill/rusty_mill`.
