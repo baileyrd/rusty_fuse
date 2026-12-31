@@ -35,8 +35,8 @@ rusty_wiki mount <store.db> <point> --adr <project> --remind-me <program> [--adr
 * `<program>` is called as `<program> export --template adr --project <p> --out <dir>` and writes
   `.md` files into `<dir>`. A local `rusty-remind-me` already does this. For hive, a `.cmd` script
   does it over SSH.
-* Snapshots go to `<store.db>.reports.db`, so the last one still shows when hive is unreachable.
-  The example keeps them in memory unless `--reports` is given.
+* Each project's last whole export is kept in its own file beside the store, so a mount shows only
+  that project, and it still shows when hive is unreachable.
 * No new server API or client library.
 
 ### Reaching the store on hive
@@ -56,8 +56,8 @@ stdout. It exits non-zero, writing nothing, if the export fails. The key cannot 
 read anything else.
 
 The script on the PC saves the tar before unpacking it, so a failed `ssh` fails the script (a
-pipeline would report `tar`'s status). The app also treats an export without `README.md` as a
-failed fetch.
+pipeline would report `tar`'s status). The app replaces the last copy only with a whole export:
+every file sealed, and the index naming exactly the other files, at least one.
 
 ## Alternative: fetch over HTTPS
 
