@@ -53,4 +53,4 @@ WinFsp and is checked by hand.
 ## Open
 
 1. The app's name (`rusty_wiki` is a placeholder).
-2. Linux mount, writing through the mount, ADR sync.
+2. Linux mount, ADR sync. Writing through the mount (`--write`) merged in [rusty_mill#2706](https://github.com/Rusty-Mill/rusty_mill/pull/2706).
