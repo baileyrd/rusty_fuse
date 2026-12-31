@@ -1,6 +1,7 @@
 # Design: a mount command
 
-Status: proposal, not approved. Read from `Rusty-Mill/rusty_mill` `ec2a60de1`; nothing built or run.
+Status: built. `rusty_wiki` merged in [rusty_mill#2704](https://github.com/Rusty-Mill/rusty_mill/pull/2704); the text
+below is the proposal as written, read from `rusty_mill` `ec2a60de1`.
 
 ## Problem
 
@@ -51,5 +52,5 @@ WinFsp and is checked by hand.
 
 ## Open
 
-1. The app's name.
-2. Go-ahead to build, in `Rusty-Mill/rusty_mill`.
+1. The app's name (`rusty_wiki` is a placeholder).
+2. Linux mount, writing through the mount, ADR sync.
