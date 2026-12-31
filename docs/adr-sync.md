@@ -57,7 +57,7 @@ read anything else.
 
 The script on the PC saves the tar before unpacking it, so a failed `ssh` fails the script (a
 pipeline would report `tar`'s status). The app replaces the last copy only with a whole export:
-every file sealed, and the index naming exactly the other files, at least one.
+every file matching its seal, and the index naming exactly the other files, at least one.
 
 ## Alternative: fetch over HTTPS
 
