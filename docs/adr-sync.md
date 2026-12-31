@@ -1,6 +1,6 @@
 # ADR sync in rusty_wiki
 
-Status: built, not yet run against hive. App: rusty_mill#2707. Scripts: `homelab-images`
+Status: built and running: 2026-12-31 the Windows mount showed rusty-remind-me's 44 ADRs and index from hive. App: rusty_mill#2707. Scripts: `homelab-images`
 `containers/remind-me-hive` (`adr-export.sh`, `wiki-adr/wiki-adr.cmd`). Read from `rusty_mill` `351884f60` and `rusty-remind-me` `d6551e0eb`.
 
 ## Goal
@@ -71,8 +71,6 @@ Choose this if a second machine or another person needs the view.
 
 ## Left
 
-1. Merge rusty_mill#2707.
-2. Owner: install the script and key on hive, the `.cmd` on the PC, and check the mount. First
-   unknown: whether `remindme` accepts SSH logins.
+Check on Windows that the last copy shows when a fetch fails (so far covered by tests only).
 
 rusty-remind-me's 44 ADRs were imported into the hive store on 2026-12-31.
