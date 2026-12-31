@@ -36,26 +36,40 @@ rusty_wiki mount <store.db> <point> --adr <project> --remind-me <program> [--adr
   does it over SSH.
 * Snapshots go to `<store.db>.reports.db`, so the last one still shows when hive is unreachable.
   The example keeps them in memory unless `--reports` is given.
-* No new server API, client library or credential file. SSH key login is the only requirement.
+* No new server API or client library.
 
-Script shape (**untested**; the container name is a placeholder):
+### Reaching the store on hive
+
+remind-me runs rootless in the `remindme` account (`homelab-images`
+`containers/remind-me-hive`), so the everyday SSH user cannot see its containers, and `sudo` would
+stop at a password prompt. Give the PC a key that can do one thing only, in `remindme`'s
+`authorized_keys`:
+
+```
+command="/home/remindme/remind-me/adr-export.sh",restrict ssh-ed25519 <public key> wiki-adr
+```
+
+`adr-export.sh` takes the project name from `SSH_ORIGINAL_COMMAND`, refuses anything outside
+`A-Z a-z 0-9 . _ -`, runs the export in `remind-me-daemon` and writes a tar of the files to
+stdout. It exits non-zero, writing nothing, if the export fails. The key cannot open a shell or
+read anything else.
+
+The script on the PC is then (**untested**):
 
 ```bat
 :: %5 = project, %7 = output folder
-ssh -o BatchMode=yes hive "d=$(mktemp -d); podman exec CONTAINER rusty-remind-me export --template adr --project %5 --out /tmp/adr >&2 && podman cp CONTAINER:/tmp/adr/. $d && tar -C $d -c .; rm -rf $d" | tar -x -C "%7"
+ssh -o BatchMode=yes -i "%USERPROFILE%\.ssh\wiki-adr" remindme@hive %5 | tar -x -C "%7"
 ```
 
-The project name reaches a shell on hive, so `rusty_wiki` must refuse names outside
-`A-Z a-z 0-9 . _ -` before passing one on.
-
-A pipeline's exit status is `tar`'s. The script must fail when `ssh` fails, or a broken fetch
-could replace a good snapshot with an empty one. This is the first thing to test.
+A pipeline's exit status is `tar`'s. A failed `ssh` must still fail the script, or an empty result
+could replace a good snapshot. This is the first thing to test, with whether `remindme` accepts
+SSH logins at all.
 
 ## Alternative: fetch over HTTPS
 
 Add `template` and `project` to `GET /api/export`, and an HTTP fetch beside `cli_fetch`.
 
-* For: no SSH or script; works from any machine that reaches the server.
+* For: no SSH, script or hive account change; works from any machine that reaches the server.
 * Against: a public API change in rusty-remind-me, a TLS client in the app, an API key on the PC,
   and it needs the REST server reachable from the PC (not confirmed).
 
@@ -64,10 +78,10 @@ Choose this if a second machine or another person needs the view.
 ## Work
 
 1. Flags, reports store and project-name check in `rusty_wiki`, with tests on a fake program.
-2. The script, tested against hive by the owner.
+2. `adr-export.sh` and the key on hive (`homelab-images`), the script on the PC, tested by the owner.
 
 ## Open
 
-1. Can the PC log in to hive over SSH with a key?
-2. Are there ADRs to show? Only decisions marked `metadata.adr=true` are exported. Card #1881
+1. Are there ADRs to show? Only decisions marked `metadata.adr=true` are exported. Card #1881
    planned the import; whether it ran on hive is not checked.
+2. Is a key on the `remindme` account acceptable?
