@@ -1,6 +1,7 @@
 # ADR sync in rusty_wiki
 
-Status: proposal, not built. Read from `rusty_mill` `351884f60` and `rusty-remind-me` `d6551e0eb`.
+Status: built, not yet run against hive. App: rusty_mill#2707. Scripts: `homelab-images`
+`containers/remind-me-hive` (`adr-export.sh`, `wiki-adr/wiki-adr.cmd`). Read from `rusty_mill` `351884f60` and `rusty-remind-me` `d6551e0eb`.
 
 ## Goal
 
@@ -54,16 +55,9 @@ command="/home/remindme/remind-me/adr-export.sh",restrict ssh-ed25519 <public ke
 stdout. It exits non-zero, writing nothing, if the export fails. The key cannot open a shell or
 read anything else.
 
-The script on the PC is then (**untested**):
-
-```bat
-:: %5 = project, %7 = output folder
-ssh -o BatchMode=yes -i "%USERPROFILE%\.ssh\wiki-adr" remindme@hive %5 | tar -x -C "%7"
-```
-
-A pipeline's exit status is `tar`'s. A failed `ssh` must still fail the script, or an empty result
-could replace a good snapshot. This is the first thing to test, with whether `remindme` accepts
-SSH logins at all.
+The script on the PC saves the tar before unpacking it, so a failed `ssh` fails the script (a
+pipeline would report `tar`'s status). The app also treats an export without `README.md` as a
+failed fetch.
 
 ## Alternative: fetch over HTTPS
 
@@ -75,13 +69,10 @@ Add `template` and `project` to `GET /api/export`, and an HTTP fetch beside `cli
 
 Choose this if a second machine or another person needs the view.
 
-## Work
+## Left
 
-1. Flags, reports store and project-name check in `rusty_wiki`, with tests on a fake program.
-2. `adr-export.sh` and the key on hive (`homelab-images`), the script on the PC, tested by the owner.
+1. Merge rusty_mill#2707.
+2. Owner: install the script and key on hive, the `.cmd` on the PC, and check the mount. First
+   unknown: whether `remindme` accepts SSH logins.
 
-## Open
-
-1. Are there ADRs to show? Only decisions marked `metadata.adr=true` are exported. Card #1881
-   planned the import; whether it ran on hive is not checked.
-2. Is a key on the `remindme` account acceptable?
+rusty-remind-me's 44 ADRs were imported into the hive store on 2026-12-31.
