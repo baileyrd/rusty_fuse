@@ -69,8 +69,9 @@ Add `template` and `project` to `GET /api/export`, and an HTTP fetch beside `cli
 
 Choose this if a second machine or another person needs the view.
 
-## Left
+## Verified
 
-Check on Windows that the last copy shows when a fetch fails (so far covered by tests only).
+2026-12-31 on Windows: the mount showed the ADRs from hive, and served the last copy when the fetch
+program was missing.
 
 rusty-remind-me's 44 ADRs were imported into the hive store on 2026-12-31.
